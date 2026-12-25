@@ -40,6 +40,12 @@
 
 仓库与 Release 提供的 APK 使用**公开测试签名证书**签署，指纹见 `README.md` 第 7 节。该证书仅用于测试，不能作为身份认证或防篡改的正式发布凭据；请自行校验下载文件的哈希值。本项目不包含 `.tools/` 中的签名私钥与本地工具链。
 
+### 6. AI 辅助开发披露
+
+本项目的**部分源代码、测试用例、文档及三语翻译**在 AI 编程与写作工具辅助下完成；架构设计、权限与安全网关决策、真机复现与逐项验证、缺陷修复由维护者主导并审核，原始实测记录见 `docs/evidence/*.log`。项目按「原样」开源，**披露 AI 参与不构成对代码无缺陷、无侵权或适用于特定用途的保证，也不转移上述责任**；维护者对提交到本仓库的全部内容承担责任。使用或再分发前，请自行进行许可证兼容性与安全审查。
+
+仓库中的 `docs/img-*.png` 为真机界面截图，非 AI 生成的图片或音视频素材；本项目未使用 AI 生成配图、宣传视频或语音。
+
 ---
 
 ## English
@@ -78,6 +84,12 @@ This software is provided "**AS IS**", without warranties of any kind, express o
 
 The APK in the repository and Releases is signed with a **public test signing certificate** (fingerprint in Section 7 of `README.md`). It is intended for testing only and is not a formal identity or tamper-proof release credential; verify the download hash yourself. Signing private keys and the local toolchain under `.tools/` are not included.
 
+### 6. AI-assisted development disclosure
+
+**Parts of the source code, test cases, documentation, and the three-language translations** in this project were produced with the assistance of AI coding and writing tools. Architecture design, permission and security-gateway decisions, physical-device reproduction and verification, and bug fixes were led and reviewed by the maintainer; raw test records are in `docs/evidence/*.log`. This project is open-sourced "AS IS": **disclosing AI involvement is not a warranty of defect-free, non-infringing, or fit-for-purpose code, and does not transfer the liability described above**. The maintainer takes responsibility for all content committed to this repository. Perform your own license-compatibility and security review before use or redistribution.
+
+The `docs/img-*.png` files are physical-device screenshots, not AI-generated images or audiovisual material; this project contains no AI-generated illustrations, promotional videos, or voice assets.
+
 ---
 
 ## Deutsch
@@ -115,3 +127,9 @@ Diese Software wird „**wie sie ist**" bereitgestellt, ohne jegliche ausdrückl
 ### 5. Signatur und Verteilung
 
 Das APK im Repository und in den Releases ist mit einem **öffentlichen Test-Signaturzertifikat** signiert (Fingerabdruck in Abschnitt 7 von `README.md`). Es dient ausschließlich Testzwecken und ist keine formale Identitäts- oder Integritätsbestätigung für eine Produktivveröffentlichung; prüfe den Hash der heruntergeladenen Datei selbst. Signaturschlüssel und lokale Toolchain unter `.tools/` sind nicht enthalten.
+
+### 6. Offenlegung der KI-Unterstützung
+
+**Teile des Quellcodes, der Tests, der Dokumentation sowie der dreisprachigen Übersetzungen** wurden mit Unterstützung von KI-Programmier- und Schreibwerkzeugen erstellt. Architekturentscheidungen, Berechtigungs- und Gateway-Design, Reproduktion und Verifikation auf physischen Geräten sowie Fehlerbehebungen wurden von der betreuenden Person geleitet und geprüft; Rohnachweise liegen in `docs/evidence/*.log`. Dieses Projekt wird „wie es ist" veröffentlicht: **Die Offenlegung einer KI-Beteiligung ist keine Gewähr für fehlerfreien, rechtsverletzungsfreien oder zweckgeeigneten Code und überträgt die oben beschriebene Haftung nicht**. Die betreuende Person trägt die Verantwortung für sämtliche Inhalte dieses Repositories. Prüfe vor Nutzung oder Weiterverteilung selbst die Lizenzkompatibilität und Sicherheit.
+
+Die Dateien `docs/img-*.png` sind Screenshots physischer Geräte, keine KI-generierten Bilder oder Audiovisualien; dieses Repository enthält keine KI-erzeugten Illustrationen, Werbevideos oder Sprachaufnahmen.

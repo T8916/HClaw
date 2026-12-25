@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md) · **Deutsch**
 
-> **Hinweis zu Verantwortung und Sicherheit**: Dieses Projekt nutzt hohe Berechtigungen (Barrierefreiheit, Root / Shizuku / ADB). Lies vor der Nutzung den [Haftungsausschluss](DISCLAIMER.md) und die [Sicherheitsrichtlinie](SECURITY.md).
+> **Hinweis zu Verantwortung und Sicherheit**: Dieses Projekt nutzt hohe Berechtigungen (Barrierefreiheit, Root / Shizuku / ADB). Lies vor der Nutzung den [Haftungsausschluss](DISCLAIMER.md) (inkl. Offenlegung der KI-Unterstützung) und die [Sicherheitsrichtlinie](SECURITY.md).
 
 Ein Android-Ausführungs-Agent, der ein lokales / externes echtes Sprachmodell mit einem Gateway für eingeschränkte Fähigkeiten verbindet. **Keine vorgefertigten Antworten, keine integrierten Schlüsselwortregeln, die Verstehen vortäuschen, keine falschen Angaben zu NPU/GPU oder Fähigkeitsgrenzen**: Unter den Vorgaben des Sicherheits-Gateways nutzt das Modell tatsächlich die Berechtigungskanäle des Geräts und erledigt, was ihm real möglich ist.
 

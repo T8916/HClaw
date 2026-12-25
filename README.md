@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md) · [Deutsch](README.de.md)
 
-> **使用责任与安全声明**：本项目涉及无障碍、root / Shizuku / ADB 等高权限能力，使用前请阅读 [免责声明](DISCLAIMER.md) 与 [安全策略](SECURITY.md)。
+> **使用责任与安全声明**：本项目涉及无障碍、root / Shizuku / ADB 等高权限能力，使用前请阅读 [免责声明](DISCLAIMER.md)（含 AI 辅助开发披露）与 [安全策略](SECURITY.md)。
 
 端侧 / 外部真实模型 + 受限能力网关的 Android 手机执行 Agent。**不喂答案、不用内置关键词规则假装理解、不谎报 NPU/GPU/能力边界**：模型在安全网关约束下真实利用手机权限通道，完成力所能及的任务。
 

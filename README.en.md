@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English** · [Deutsch](README.de.md)
 
-> **Responsible use and security notice**: this project uses high-privilege capabilities (Accessibility, root / Shizuku / ADB). Read the [Disclaimer](DISCLAIMER.md) and [Security Policy](SECURITY.md) before use.
+> **Responsible use and security notice**: this project uses high-privilege capabilities (Accessibility, root / Shizuku / ADB). Read the [Disclaimer](DISCLAIMER.md) (including the AI-assisted development disclosure) and [Security Policy](SECURITY.md) before use.
 
 An Android execution agent pairing an on-device / external real LLM with a constrained-capability gateway. **No canned answers, no built-in keyword rules pretending to understand, no false claims about NPU/GPU or capability boundaries**: under the constraints of the security gateway, the model genuinely uses the phone's permission channels to accomplish what it actually can.
 
