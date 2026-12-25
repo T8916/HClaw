@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+*.jsonl
+
+# GitHub 发布：本地工具链（约 5.9 GB）与测试签名凭据，禁止提交
+.tools/
+.workbuddy/
+*.jks
+*.keystore
+signing.properties
+local.properties
+android/local.properties
+.gradle/
+android/.gradle/
+
+# 构建产物（APK 建议作为 GitHub Release 资产发布，而非提交进源码仓库）
+*.apk
+android/app/build/
+
+# 操作系统噪声
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+--------- beginning of main
+12-24 23:54:18.417 12818 12917 I HclawLlama: gpu device: name=Vulkan0 desc=Mali-G925-Immortalis MC12 reg=Vulkan
+12-24 23:54:18.417 12818 12917 I HclawLlama: opencl probe: clGetPlatformIDs=0 platforms=1
+12-24 23:54:18.417 12818 12917 I HclawLlama: opencl probe: platform[0]=ARM Platform (info=0) clGetDeviceIDs=0 devices=1
+12-24 23:54:19.759 12818 12917 I HclawLlama: chat template found (4761 bytes)
+12-24 23:54:19.759 12818 12917 I HclawLlama: reasoning model detected: Qwen3-1.7B qwen3 1.7B Q4_K - Medium /storage/emulated/0/Android/data/com.hydrogenclaw.app/files/models/Qwen3-1.7B-Q4_K_M.gguf
+12-24 23:54:19.759 12818 12917 I HclawLlama: model loaded: qwen3 1.7B Q4_K - Medium | backend=Vulkan GPU (Mali-G925-Immortalis MC12) | n_ctx=2048 n_batch=512 n_ubatch=512 threads=6 n_gpu_layers=-1
+12-24 23:54:19.759 12818 12917 I HclawLlama: load timing: weights=1198 ms, ctx+rest=144 ms, total=1342 ms, reasoning=1
+12-24 23:54:19.772 12818 12917 I HclawLlama: grammar init: 0 ms (1446 bytes)

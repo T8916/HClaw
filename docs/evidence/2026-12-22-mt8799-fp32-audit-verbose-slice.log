@@ -1,0 +1,22 @@
+12-22 21:48:33.790 I/HClawOnnx(17644): AUDIT 开始 model=qwen2.5-0.5b-fp32 providers=[CPU, NNAPI, XNNPACK, WEBGPU] vendor=芯片 MT8799（mt8799）· 厂商 NNAPI 后端：MediaTek NeuroPilot · 证据 /vendor/lib64/libneuron_runtime.so dir=/data/user/0/com.hydrogenclaw.app/files/models-onnx/qwen2.5-0.5b-fp32
+12-22 21:49:05.203 V/onnxruntime(17644):  [V:onnxruntime:, nnapi_execution_provider.cc:107 GetCapability] Effective NNAPI feature level: 1000008
+12-22 21:49:05.226 I/onnxruntime(17644):  [I:onnxruntime:, nnapi_execution_provider.cc:232 GetCapability] NnapiExecutionProvider::GetCapability, number of partitions supported by NNAPI: 0 number of nodes in the graph: 2539 number of nodes supported by NNAPI: 0
+12-22 21:49:07.071 I/HclawOnnx(17644): profiling 文件=/data/user/0/com.hydrogenclaw.app/cache/nnapi-audit-qwen2.5-0.5b-fp32-1.json_2026-12-22_21-49-02_087.json 大小=2166327 回报=/data/user/0/com.hydrogenclaw.app/cache/nnapi-audit-qwen2.5-0.5b-fp32-1.json_2026-12-22_21-49-02_087.json
+12-22 21:49:07.089 W/HclawOnnx(17644): NNAPI 配置 fp16_nchw 下沉 0/2150 节点
+12-22 21:49:11.234 V/onnxruntime(17644):  [V:onnxruntime:, nnapi_execution_provider.cc:107 GetCapability] Effective NNAPI feature level: 1000008
+12-22 21:49:11.255 I/onnxruntime(17644):  [I:onnxruntime:, nnapi_execution_provider.cc:232 GetCapability] NnapiExecutionProvider::GetCapability, number of partitions supported by NNAPI: 0 number of nodes in the graph: 2539 number of nodes supported by NNAPI: 0
+12-22 21:49:13.162 I/HclawOnnx(17644): profiling 文件=/data/user/0/com.hydrogenclaw.app/cache/nnapi-audit-qwen2.5-0.5b-fp32-2.json_2026-12-22_21-49-07_312.json 大小=2166129 回报=/data/user/0/com.hydrogenclaw.app/cache/nnapi-audit-qwen2.5-0.5b-fp32-2.json_2026-12-22_21-49-07_312.json
+12-22 21:49:13.181 W/HclawOnnx(17644): NNAPI 配置 fp16 下沉 0/2150 节点
+12-22 21:49:17.212 V/onnxruntime(17644):  [V:onnxruntime:, nnapi_execution_provider.cc:107 GetCapability] Effective NNAPI feature level: 1000008
+12-22 21:49:17.229 W/onnxruntime(17644):  [W:onnxruntime:, nnapi_execution_provider.cc:230 GetCapability] NnapiExecutionProvider::GetCapability, number of partitions supported by NNAPI: 97 number of nodes in the graph: 1671 number of nodes supported by NNAPI: 1423
+12-22 21:49:32.883 E/onnxruntime(17644):  [E:onnxruntime:, sequential_executor.cc:677 ExecuteKernel] Non-zero status code returned while running Nnapi_6521917885859435846_0 node. Name:'NnapiExecutionProvider_Nnapi_6521917885859435846_0_0' Status Message: model.cc:175 SetInputBuffer ResultCode: ANEURALNETWORKS_BAD_DATA
+12-22 21:49:32.885 W/HclawOnnx(17644): 静态探测[nocache] 失败：Error code - ORT_FAIL - message: Non-zero status code returned while running Nnapi_6521917885859435846_0 node. Name:'NnapiExecutionProvider_Nnapi_65219178858594
+12-22 21:49:37.299 V/onnxruntime(17644):  [V:onnxruntime:, nnapi_execution_provider.cc:107 GetCapability] Effective NNAPI feature level: 1000008
+12-22 21:49:37.313 W/onnxruntime(17644):  [W:onnxruntime:, nnapi_execution_provider.cc:230 GetCapability] NnapiExecutionProvider::GetCapability, number of partitions supported by NNAPI: 98 number of nodes in the graph: 1672 number of nodes supported by NNAPI: 1424
+12-22 21:49:56.939 I/HclawOnnx(17644): 静态探测[cache] past=1 mask=2 -> 66/346 节点（文件=373908B）
+12-22 21:49:57.156 I/HclawOnnx(17644): 静态形状探测 -> 66/346 节点；非 merged 能力探测 -> 0/0 节点
+12-22 21:49:57.162 I/HclawOnnx(17644): NNAPI 审计 model=qwen2.5-0.5b-fp32 -> NPU 下沉：动态图 0/2150 节点；静态形状试测 66/346 —— 挡路的是动态 KV，不是 flag · 尝试=2
+12-22 21:50:03.072 I/HclawOnnx(17644): 会话就绪 model=qwen2.5-0.5b-fp32 provider=CPU（NNAPI 未接管任何节点） inputs=51 past=48 present=48 branch=false vocab=151936
+12-22 21:50:03.075 I/HclawOnnx(17644): 输入形状 model=qwen2.5-0.5b-fp32 input_ids=[?,?]:INT | attention_mask=[?,?]:INT | position_ids=[?,?]:INT | past_key_values.0.key=[?,2,?,64]:FLO | past_key_values.0.value=[?,2,?,64]:FLO | past_key_values.1.key=[?,2,?,64]:FLO
+12-22 21:50:03.075 I/HclawOnnx(17644): 输出类型 model=qwen2.5-0.5b-fp32 logits:FLO | present.0.key:FLO | present.0.value:FLO | present.1.key:FLO
+12-22 21:50:03.076 I/HClawOnnx(17644): AUDIT 结束 model=qwen2.5-0.5b-fp32 provider=CPU（NNAPI 未接管任何节点） verdict=NPU 下沉：动态图 0/2150 节点；静态形状试测 66/346 —— 挡路的是动态 KV，不是 flag note=试了 2 组 NNAPI 配置，没有任何节点被 NNAPI 接走 —— 这张图在你这台机器上就是纯 CPU。 实测定位：把形状钉死（batch=1、seq=1、past=0、mask=1）后，NNAPI 接走了 66/346 个节点。说明通道是通的、flags 也没问题，**卡点是动态 KV 长度**：ORT 的 NNAPI EP 只把静态形状的子图交给驱动。 可选动作：现有 13 档 ONNX 全是动态导出，换档没有用；要上 NPU 得用静态形状导出的图（

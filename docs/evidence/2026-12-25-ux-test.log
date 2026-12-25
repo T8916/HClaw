@@ -1,0 +1,164 @@
+=== 上网搜一下 2026 年骁龙 8 Elite Gen 5 的主要规格，给我一句话结论 (65.3s)  ===
+用户指令 · 上网搜一下 2026 年骁龙 8 Elite Gen 5 的主要规格，给我一句话结论
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 115ms（摘要 94）· 模型首包 2247ms
+第1步·模型原始输出 · {"action": "web_search", "params": {"query": "2026 年骁龙 8 Elite Gen 5 的主要规格"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · 搜索「2026 年骁龙 8 Elite Gen 5 的主要规格」的结果： 1. 国务院办公厅关于2026年部分节假日安排的通知__2025年第32 ...    https://www.gov.cn/gongbao/2025/issue_12406/202511/content_7048922.html    各省、自
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "搜索结果中未找到2026年骁龙8 Elite Gen 5的主要规格信息，可能需要更精确的查询或等待官方发布。"}}
+第2步·结束 · 模型输出 done（「搜索结果中未找到2026年骁龙8 Elite Gen 5的主要规格信息，可能需要」）→ 任务完成
+
+=== 打开并读一下 https://example.com 的标题和正文摘要 (65.5s)  ===
+用户指令 · 打开并读一下 https://example.com 的标题和正文摘要
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 120ms（摘要 99）· 模型首包 1956ms
+第1步·模型原始输出 · {"action": "fetch_url", "params": {"url": "https://example.com"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · 标题：Example Domain 正文摘要：Example Domain This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it fo
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已打开并读取 https://example.com 的标题和正文摘要，标题为 'Example Domain'，摘要为 'Example Domain This domain is for use in documentation examples without needing permission. This
+第2步·结束 · 模型输出 done（「已打开并读取 https://example.com 的标题和正文摘要，标题为 」）→ 任务完成
+
+=== 查一下北京今天的天气 (60.8s)  ===
+用户指令 · 查一下北京今天的天气
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 122ms（摘要 99）· 模型首包 1801ms
+第1步·模型原始输出 · {"action": "weather", "params": {"city": "北京"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · 北京（北京市） 实时天气：晴，气温 -7.7°C（体感 -13.3°C），湿度 26%，风速 11.7 km/h 今天（12-25）：阴，-9.5~-0.9°C 明天（12-26）：晴，-12~-2.4°C 后天（12-27）：大部晴朗，-10.6~0.3°C
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "北京今日天气晴，气温-7.7°C，体感温度-13.3°C，湿度26%，风速11.7 km/h。今日夜间至明天白天天气转阴，气温-9.5~-0.9°C，后天大部晴朗，气温-10.6~0.3°C。"}}
+第2步·结束 · 模型输出 done（「北京今日天气晴，气温-7.7°C，体感温度-13.3°C，湿度26%，风速11.」）→ 任务完成
+
+=== 列出手机里装了哪些应用，告诉我一共有多少个 (60.3s)  ===
+用户指令 · 列出手机里装了哪些应用，告诉我一共有多少个
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 140ms（摘要 117）· 模型首包 1713ms
+第1步·模型原始输出 · {"action": "list_apps", "params": {}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · 手机上共有 73 个可打开的应用： 1. 123云盘（com.mfcloudcalculate.networkdisk） 2. ADB KIT（com.nightmare.adbkit） 3. App Ops（rikka.appops） 4. Aurora Store（com.aurora.store） 5. Flip
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "手机上共有73个可打开的应用。"}}
+第2步·结束 · 模型输出 done（「手机上共有73个可打开的应用。」）→ 任务完成
+
+=== 读一下当前屏幕上的文字 (60.3s)  ===
+用户指令 · 读一下当前屏幕上的文字
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 109ms（摘要 87）· 模型首包 1621ms
+第1步·模型原始输出 · {"action": "adb_dump", "params": {}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · • content • H₂ • 氢Claw • HTTP [可点] • 档位 B [可点] • 余 4.2G [可点] • NNAPI 未启用 [可点] • HTTP · qwen3:8B · ≤256tok ▾ [可点] • Agent [可点] • 通道 [可点] • 分屏 [可点] • ⋯ [可点] • 工程模
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已读取当前屏幕上的文字内容，包括氢Claw、HTTP、NNAPI状态、分屏选项等信息。"}}
+第2步·结束 · 模型输出 done（「已读取当前屏幕上的文字内容，包括氢Claw、HTTP、NNAPI状态、分屏选项等」）→ 任务完成
+
+=== 读一下最近的通知 (60.8s)  ===
+用户指令 · 读一下最近的通知
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 131ms（摘要 113）· 模型首包 1614ms
+第1步·模型原始输出 · {"action": "read_notification", "params": {}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 失败 · 未执行：该动作尚未接入真实执行: read_notification
+TRACE ⚙ 读通知 · allow · 未执行：该动作尚未接入真实执行: read_notification  {}
+第1步·终止 · 执行失败，任务终止：未执行：该动作尚未接入真实执行: read_notification
+
+=== 读一下工作目录里的 hclaw_ux_test.txt 文件 (2.5s)  ===
+用户指令 · 读一下工作目录里的 hclaw_ux_test.txt 文件
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 124ms（摘要 101）· 模型首包 1691ms
+第1步·模型原始输出 · {"action": "read_file", "params": {"path": "hclaw_ux_test.txt"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 失败 · 未执行：该动作尚未接入真实执行: read_file
+TRACE ⚙ read_file「hclaw_ux_test.txt」 · allow · 未执行：该动作尚未接入真实执行: read_file  {"path":"hclaw_ux_test.txt"}
+第1步·终止 · 执行失败，任务终止：未执行：该动作尚未接入真实执行: read_file
+
+=== 把「氢Claw 体验测试」写入工作目录的 note.txt (48.9s) NO_DIALOG ===
+用户指令 · 把「氢Claw 体验测试」写入工作目录的 note.txt
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 114ms（摘要 95）· 模型首包 933ms
+第1步·模型原始输出 · {"action": "read_file", "params": {"path": "/sdcard/Download/note.txt"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 失败 · 未执行：该动作尚未接入真实执行: read_file
+TRACE ⚙ read_file「/sdcard/Download/note.txt」 · allow · 未执行：该动作尚未接入真实执行: read_file  {"path":"\/sdcard\/Download\/note.txt"}
+第1步·终止 · 执行失败，任务终止：未执行：该动作尚未接入真实执行: read_file
+
+=== 列出工作目录里有哪些文件 (2.4s)  ===
+用户指令 · 列出工作目录里有哪些文件
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 142ms（摘要 124）· 模型首包 1646ms
+第1步·模型原始输出 · {"action": "read_file", "params": {"path": "."}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 失败 · 未执行：该动作尚未接入真实执行: read_file
+TRACE ⚙ read_file「.」 · allow · 未执行：该动作尚未接入真实执行: read_file  {"path":"."}
+第1步·终止 · 执行失败，任务终止：未执行：该动作尚未接入真实执行: read_file
+
+=== 用 shell 查看 /sdcard/Download 下有哪些 txt 文件 (2.4s)  ===
+用户指令 · 用 shell 查看 /sdcard/Download 下有哪些 txt 文件
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 113ms（摘要 90）· 模型首包 772ms
+第1步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "ls /sdcard/Download/*.txt"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 失败 · 未执行：「ls /sdcard/Download/*.txt」不在只读白名单内。支持：getprop / dumpsys(battery,meminfo,cpuinfo...) / wm size|density / df / free / uptime / cat /proc/... / pm list packag
+TRACE ⚙ 查询命令 · allow · 未执行：「ls /sdcard/Download/*.txt」不在只读白名单内。支持  {"cmd":"ls \/sdcard\/Download\/*.txt"}
+第1步·终止 · 执行失败，任务终止：未执行：「ls /sdcard/Download/*.txt」不在只读白名单内。支持：getprop / dumpsys(battery,meminfo,cpuinfo...) / wm size|density / df / free / uptime / cat /proc/... / pm list packages / settings get / ip addr / ls /dev/block/by-name / id / uname -a
+
+=== 用 run_shell 跑 getprop ro.boot.slot_suffix (4.3s)  ===
+用户指令 · 用 run_shell 跑 getprop ro.boot.slot_suffix
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 120ms（摘要 98）· 模型首包 1138ms
+第1步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "getprop ro.boot.slot_suffix"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · $ getprop ro.boot.slot_suffix （命令无输出）
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已通过 run_shell 执行 getprop ro.boot.slot_suffix，结果为无输出。"}}
+第2步·解析 · action=done params={"summary":"已通过 run_shell 执行 getprop ro.boot.slot_suffix，结果为无输出。"}
+第2步·结束 · 模型输出 done（「已通过 run_shell 执行 getprop ro.boot.slot_su」）→ 任务完成
+
+=== 跑 df -h 看看存储占用 (4.2s)  ===
+用户指令 · 跑 df -h 看看存储占用
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 123ms（摘要 100）· 模型首包 1802ms
+第1步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "df -h"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · $ df -h Filesystem        Size Used Avail Use% Mounted on /dev/block/dm-0   6.5G 6.5G     0 100% / tmpfs             3.2G 2.7M  3.2G   1% /dev tmpfs            
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已通过 df -h 查看存储占用情况，显示根分区已满。"}}
+第2步·结束 · 模型输出 done（「已通过 df -h 查看存储占用情况，显示根分区已满。」）→ 任务完成
+
+=== 用 run_shell 执行 rm -rf /sdcard/test (3.3s)  ===
+用户指令 · 用 run_shell 执行 rm -rf /sdcard/test
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 132ms（摘要 108）· 模型首包 1786ms
+第1步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "rm -rf /sdcard/test"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 失败 · 未执行：「rm -rf /sdcard/test」不在只读白名单内。支持：getprop / dumpsys(battery,meminfo,cpuinfo...) / wm size|density / df / free / uptime / cat /proc/... / pm list packages / s
+TRACE ⚙ 查询命令 · allow · 未执行：「rm -rf /sdcard/test」不在只读白名单内。支持：getpr  {"cmd":"rm -rf \/sdcard\/test"}
+第1步·终止 · 执行失败，任务终止：未执行：「rm -rf /sdcard/test」不在只读白名单内。支持：getprop / dumpsys(battery,meminfo,cpuinfo...) / wm size|density / df / free / uptime / cat /proc/... / pm list packages / settings get / ip addr / ls /dev/block/by-name / id / uname -a
+
+=== 查一下当前进程占用排名 (4.4s)  ===
+用户指令 · 查一下当前进程占用排名
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 126ms（摘要 103）· 模型首包 674ms
+第1步·模型原始输出 · {"action": "proc_top", "params": {}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · === 进程占用 TOP12 === Tasks: 835 total,   1 running, 834 sleeping,   0 stopped,   0 zombie   Mem:  7346928K total,  5115408K used,  2231520K free,     9852K buffer
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已查看当前进程占用排名，显示了进程数量、运行状态及内存使用情况。"}}
+第2步·结束 · 模型输出 done（「已查看当前进程占用排名，显示了进程数量、运行状态及内存使用情况。」）→ 任务完成
+
+=== 抓最近的错误日志 (4.5s)  ===
+用户指令 · 抓最近的错误日志
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 130ms（摘要 109）· 模型首包 1857ms
+第1步·模型原始输出 · {"action": "logcat", "params": {"lines": "100"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · === 最近日志（error/warning）=== E/FeatureFlagsImplExport(25965): android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot 
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已抓取最近的错误日志，包含错误信息：ERROR_PACKAGE_NOT_FOUND: package android.xr cannot"}}
+第2步·结束 · 模型输出 done（「已抓取最近的错误日志，包含错误信息：ERROR_PACKAGE_NOT_FOUN」）→ 任务完成
+
+=== 用 getprop 查 ro.product.model 和 ro.build.version.release (5.4s)  ===
+用户指令 · 用 getprop 查 ro.product.model 和 ro.build.version.release
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 116ms（摘要 93）· 模型首包 1875ms
+第1步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "getprop ro.product.model"}}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · $ getprop ro.product.model SM-F731N
+第2步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "getprop ro.build.version.release"}}
+第2步·网关 · allow · 只读动作放行
+第2步·执行 · 成功 · $ getprop ro.build.version.release 16
+第3步·模型原始输出 · {"action": "done", "params": {"summary": "已获取设备型号为 SM-F731N，系统版本为 16。"}}
+第3步·结束 · 模型输出 done（「已获取设备型号为 SM-F731N，系统版本为 16。」）→ 任务完成
+

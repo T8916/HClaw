@@ -1,0 +1,14 @@
+--------- beginning of main
+12-24 23:33:09.341 24507 24551 I HclawLlama: gpu device: name=Vulkan0 desc=Adreno (TM) 740 reg=Vulkan
+12-24 23:33:09.341 24507 24551 I HclawLlama: gpu device: name=GPUOpenCL desc=QUALCOMM Adreno(TM) reg=OpenCL
+12-24 23:33:09.341 24507 24551 I HclawLlama: opencl probe: clGetPlatformIDs=0 platforms=1
+12-24 23:33:09.342 24507 24551 I HclawLlama: opencl probe: platform[0]=QUALCOMM Snapdragon(TM) (info=0) clGetDeviceIDs=0 devices=1
+12-24 23:33:13.980 24507 24551 I HclawLlama: chat template found (4761 bytes)
+12-24 23:33:13.980 24507 24551 I HclawLlama: reasoning model detected: Qwen3-1.7B qwen3 1.7B Q4_K - Medium /data/user/0/com.hydrogenclaw.app/files/models/Qwen3-1.7B-Q4_K_M.gguf
+12-24 23:33:13.980 24507 24551 I HclawLlama: model loaded: qwen3 1.7B Q4_K - Medium | backend=OpenCL GPU (QUALCOMM Adreno(TM)) | n_ctx=2048 n_batch=512 n_ubatch=512 threads=6 n_gpu_layers=-1
+12-24 23:33:13.980 24507 24551 I HclawLlama: load timing: weights=4368 ms, ctx+rest=271 ms, total=4639 ms, reasoning=1
+12-24 23:33:34.697 24507 24551 I HclawLlama: reasoning: answer started at token 154 (think=154 tok, budget +154)
+12-24 23:33:39.216 24507 24551 I HclawLlama: generate: prompt=538 tok, out=198 tok, prefill=5310 ms, decode=19925 ms (9.9 tok/s), grammar=off, ok=1
+12-24 23:33:39.216 24507 24551 I HclawLlama: raw out: 
+12-24 23:33:39.216 24507 24551 I HclawLlama: 
+12-24 23:33:39.216 24507 24551 I HclawLlama: 黄昏的天空是橘红色是因为太阳在地平线附近时，光线要穿过更厚的大气层。短波蓝光被散射得厉害，剩下的红光才能到达我们的眼睛～

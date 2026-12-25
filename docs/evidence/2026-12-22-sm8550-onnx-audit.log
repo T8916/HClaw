@@ -1,0 +1,22 @@
+--------- beginning of main
+12-22 22:28:38.671 W/onnxruntime(15541):  [W:onnxruntime:ort-java, telemetry_1ds.cc:414 Initialize] Android telemetry is unavailable because the 1DS Java HttpClient was not initialized
+12-22 22:31:02.588 W/onnxruntime(18405):  [W:onnxruntime:ort-java, telemetry_1ds.cc:414 Initialize] Android telemetry is unavailable because the 1DS Java HttpClient was not initialized
+12-22 22:31:02.595 I/HClawOnnx(18405): AUDIT 开始 model=qwen2.5-1.5b-q4f16 providers=[CPU, NNAPI, XNNPACK, WEBGPU] vendor=芯片 SM8550（qcom）· **未在文件系统里看到厂商 NNAPI 适配层** —— 这时 NNAPI 只能落到 AOSP CPU 参考实现，「NPU 已启用」是假的；要么换回 CPU 档，要么换走厂商自己的 LLM 运行时 dir=/data/user/0/com.hydrogenclaw.app/files/models-onnx/qwen2.5-1.5b-q4f16
+12-22 22:31:34.928 I/HclawOnnx(18405): profiling 文件=/data/user/0/com.hydrogenclaw.app/cache/nnapi-audit-qwen2.5-1.5b-q4f16-1.json_2026-12-22_22-31-30_513.json 大小=3494961 回报=/data/user/0/com.hydrogenclaw.app/cache/nnapi-audit-qwen2.5-1.5b-q4f16-1.json_2026-12-22_22-31-30_513.json
+12-22 22:31:34.960 W/HclawOnnx(18405): NNAPI 配置 fp16_nchw 下沉 0/3465 节点
+12-22 22:31:38.735 I/HclawOnnx(18405): profiling 文件=/data/user/0/com.hydrogenclaw.app/cache/nnapi-audit-qwen2.5-1.5b-q4f16-2.json_2026-12-22_22-31-34_978.json 大小=3495642 回报=/data/user/0/com.hydrogenclaw.app/cache/nnapi-audit-qwen2.5-1.5b-q4f16-2.json_2026-12-22_22-31-34_978.json
+12-22 22:31:38.769 W/HclawOnnx(18405): NNAPI 配置 fp16 下沉 0/3465 节点
+12-22 22:31:40.588 W/onnxruntime(18405):  [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Trilu node '/model/Trilu'
+12-22 22:31:40.696 W/onnxruntime(18405):  [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Trilu node '/model/Trilu'
+12-22 22:31:40.703 W/onnxruntime(18405):  [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Trilu node '/model/Trilu'
+12-22 22:31:41.731 I/HclawOnnx(18405): 静态探测[nocache] past=0 mask=1 -> 0/2466 节点（文件=2501277B）
+12-22 22:31:43.630 W/onnxruntime(18405):  [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Trilu node '/model/Trilu'
+12-22 22:31:43.738 W/onnxruntime(18405):  [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Trilu node '/model/Trilu'
+12-22 22:31:43.746 W/onnxruntime(18405):  [W:onnxruntime:, constant_folding.cc:589 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Trilu node '/model/Trilu'
+12-22 22:31:44.768 I/HclawOnnx(18405): 静态探测[cache] past=1 mask=2 -> 0/2466 节点（文件=2503530B）
+12-22 22:31:44.784 I/HclawOnnx(18405): 静态形状探测 -> 0/2466 节点；非 merged 能力探测 -> 0/0 节点
+12-22 22:31:44.788 I/HclawOnnx(18405): NNAPI 审计 model=qwen2.5-1.5b-q4f16 -> NPU 下沉：0/3465 节点（试了 2 组配置都接不住，实际全在 CPU） · 尝试=2
+12-22 22:31:47.501 I/HclawOnnx(18405): 会话就绪 model=qwen2.5-1.5b-q4f16 provider=CPU（NNAPI 未接管任何节点） inputs=59 past=56 present=56 branch=false vocab=151936
+12-22 22:31:47.506 I/HclawOnnx(18405): 输入形状 model=qwen2.5-1.5b-q4f16 input_ids=[?,?]:INT | attention_mask=[?,?]:INT | position_ids=[?,?]:INT | past_key_values.0.key=[?,2,?,128]:FLO | past_key_values.0.value=[?,2,?,128]:FLO | past_key_values.1.key=[?,2,?,128]:FLO
+12-22 22:31:47.506 I/HclawOnnx(18405): 输出类型 model=qwen2.5-1.5b-q4f16 logits:FLO | present.0.key:FLO | present.0.value:FLO | present.1.key:FLO
+12-22 22:31:47.506 I/HClawOnnx(18405): AUDIT 结束 model=qwen2.5-1.5b-q4f16 provider=CPU（NNAPI 未接管任何节点） verdict=NPU 下沉：0/3465 节点（试了 2 组配置都接不住，实际全在 CPU） note=试了 2 组 NNAPI 配置，没有任何节点被 NNAPI 接走 —— 这张图在你这台机器上就是纯 CPU。 静态形状也试过了（钉死 batch/seq/past 后重测）：仍然 0/2466 个节点。那就不是形状问题，而是**算子/量化格式不被驱动接受**。 图里是 4bit（MatMulNBits），NNAPI 没有这个算子 —— 这一项就足以让整条 transformer 回 CPU。换 int8(QDQ) 档再测。 可选动作：① 换成 int8 档再试（对 4bit 档有意义）；② 跑 `adb logcat -s NeuroPilot NNAPI` 看驱动拒绝原因。

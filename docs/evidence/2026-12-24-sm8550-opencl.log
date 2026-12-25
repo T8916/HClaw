@@ -1,0 +1,12 @@
+--------- beginning of main
+12-24 23:03:34.018 18373 18415 I HclawLlama: gpu device: name=Vulkan0 desc=Adreno (TM) 740 reg=Vulkan
+12-24 23:03:34.018 18373 18415 I HclawLlama: gpu device: name=GPUOpenCL desc=QUALCOMM Adreno(TM) reg=OpenCL
+12-24 23:03:38.342 18373 18415 I HclawLlama: chat template found (4761 bytes)
+12-24 23:03:38.342 18373 18415 I HclawLlama: reasoning model detected: Qwen3-1.7B qwen3 1.7B Q4_K - Medium /data/user/0/com.hydrogenclaw.app/files/models/Qwen3-1.7B-Q4_K_M.gguf
+12-24 23:03:38.342 18373 18415 I HclawLlama: model loaded: qwen3 1.7B Q4_K - Medium | backend=OpenCL GPU (QUALCOMM Adreno(TM)) | n_ctx=2048 n_batch=512 n_ubatch=512 threads=6 n_gpu_layers=-1
+12-24 23:03:38.342 18373 18415 I HclawLlama: load timing: weights=4122 ms, ctx+rest=201 ms, total=4324 ms, reasoning=1
+12-24 23:04:00.696 18373 18415 I HclawLlama: reasoning: answer started at token 204 (think=204 tok, budget +204)
+12-24 23:04:07.280 18373 18415 I HclawLlama: generate: prompt=453 tok, out=252 tok, prefill=1972 ms, decode=26965 ms (9.3 tok/s), grammar=off, ok=1
+12-24 23:04:07.280 18373 18415 I HclawLlama: raw out: 
+12-24 23:04:07.280 18373 18415 I HclawLlama: 
+12-24 23:04:07.280 18373 18415 I HclawLlama: 黄昏的天空是橘红色是因为太阳光穿过大气层时，短波长的蓝光被散射得更厉害，而红光则更容易穿透到达我们的眼睛。就像傍晚的夕阳总是暖色调一样～

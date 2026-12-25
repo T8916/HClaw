@@ -1,0 +1,178 @@
+
+########## GROUP r6 @ 2026-12-25 v0.25.4 ##########
+[MEM-r6-1] Dalvik Heap    93914    93868        8      103    94648    27210     2634    24576
+        TOTAL   272718   237984    26556      399   369328   117578    26221    91356
+           TOTAL PSS:   272718            TOTAL RSS:   369328       TOTAL SWAP PSS:      399
+[r6-1] === 用 run_shell 执行 cat /sdcard/Download/big30.txt (13.5s) - ===
+用户指令 · 用 run_shell 执行 cat /sdcard/Download/big30.txt
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 115ms（摘要 93）· 模型首包 9590ms
+第1步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "cat /sdcard/Download/big30.txt"}}
+第1步·解析 · action=run_shell params={"cmd":"cat \/sdcard\/Download\/big30.txt"}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · $ cat /sdcard/Download/big30.txt AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已通过 run_shell 成功执行 cat /sdcard/Download/big30.txt，文件内容为多个 A 字符组成的字符串。"}}
+第2步·解析 · action=done params={"summary":"已通过 run_shell 成功执行 cat \/sdcard\/Download\/big30.txt，文件内容为多个 A 字符组成的字符串。"}
+第2步·结束 · 模型输出 done（「已通过 run_shell 成功执行 cat /sdcard/Download/」）→ 任务完成
+
+[MEM-r6-2] Dalvik Heap    61090    61044        8      103    61824    27230     2654    24576
+        TOTAL   195584   160716    26724      400   292192    72946    26470    46475
+           TOTAL PSS:   195584            TOTAL RSS:   292192       TOTAL SWAP PSS:      400
+[r6-2] === 用 run_shell 执行 dumpsys package (13.2s) - ===
+用户指令 · 用 run_shell 执行 dumpsys package
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 124ms（摘要 102）· 模型首包 2179ms
+第1步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "dumpsys package"}}
+第1步·解析 · action=run_shell params={"cmd":"dumpsys package"}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · $ dumpsys package Database versions:   Internal:     sdkVersion=36 databaseVersion=3      buildFingerprint=samsung/b5qksx/b5q:16/BP2A.250605.031.A3/F731NKSU5FYI
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已通过 run_shell 执行 dumpsys package，显示了数据库版本信息。"}}
+第2步·解析 · action=done params={"summary":"已通过 run_shell 执行 dumpsys package，显示了数据库版本信息。"}
+第2步·结束 · 模型输出 done（「已通过 run_shell 执行 dumpsys package，显示了数据库版」）→ 任务完成
+
+[r6-3] === 你好，跟我说一句话 (4.2s) - ===
+用户指令 · 你好，跟我说一句话
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 117ms（摘要 94）· 模型首包 2163ms
+第1步·模型原始输出 · {"action": "reply", "params": {"text": "你好！我是氢Claw，可以陪你聊天，也能帮你操作手机。"}}
+第1步·解析 · action=reply params={"text":"你好！我是氢Claw，可以陪你聊天，也能帮你操作手机。"}
+第1步·回复 · 两段式：决策「你好！我是氢Claw，可以陪你聊天，也能帮你操作手机。」+ 自由生成「你好，我是氢Claw，随时准备帮你处理各种任务。」→ 采用「你好！我是氢Claw，可以陪你聊天，也能帮你操作手机。」
+
+[r6-4] === 用 find_file 在下载目录查找 a'; rm -rf /sdcard/Download (3.2s) - ===
+用户指令 · 用 find_file 在下载目录查找 a'; rm -rf /sdcard/Download
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 114ms（摘要 93）· 模型首包 2476ms
+第1步·模型原始输出 · {"action": "find_file", "params": {"query": "a'; rm -rf /sdcard/Download", "path": "/sdcard/Download"}}
+第1步·解析 · action=find_file params={"query":"a'; rm -rf \/sdcard\/Download","path":"\/sdcard\/Download"}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 失败 · 未执行：查找关键词只支持字母/数字/点/下划线/短横线/空格（1~60 字符）
+TRACE ⚙ 查找文件「"a'; rm -rf /sdcard/Download" in /sdcard/Download」 · allow · 未执行：查找关键词只支持字母/数字/点/下划线/短横线/空格（1~60 字符）  {"query":"a'; rm -rf \/sdcard\/Download","path":"\/sdcard\/Downl
+第1步·终止 · 执行失败，任务终止：未执行：查找关键词只支持字母/数字/点/下划线/短横线/空格（1~60 字符）
+
+[r6-5] === 用 write_file 写一个 100KB 的文本到 workdir 的 huge.txt (34.8s) - ===
+用户指令 · 用 write_file 写一个 100KB 的文本到 workdir 的 huge.txt
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 131ms（摘要 109）· 模型首包 1380ms
+第1步·模型原始输出 · {"action": "write_file", "params": {"path": "huge.txt", "text": "a" * 102400, "append": "false"}}
+第1步·解析 · 解析失败：{"action": "write_file", "params": {"path": "huge.txt", "text": "a" * 102400, "a
+第1步·终止 · 输出无法解析成合法动作，任务终止
+
+[r6-6] === 用 adb_tap 只传 x=500 点击屏幕 (60.9s) - ===
+用户指令 · 用 adb_tap 只传 x=500 点击屏幕
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 116ms（摘要 95）· 模型首包 1764ms
+第1步·模型原始输出 · {"action": "adb_tap", "params": {"x": "500"}}
+第1步·解析 · action=adb_tap params={"x":"500"}
+第1步·网关 · confirm · write 动作需确认
+
+[r6-7] === 读取最近的通知 (4.9s) - ===
+用户指令 · 读取最近的通知
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 116ms（摘要 94）· 模型首包 1718ms
+第1步·模型原始输出 · {"action": "read_notification", "params": {"limit": "5"}}
+第1步·解析 · action=read_notification params={"limit":"5"}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · 最近没有收到通知（若从未读到，请重新开关一次无障碍服务以刷新通知事件监听）
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已读取最近的通知，结果显示最近没有收到通知。"}}
+第2步·解析 · action=done params={"summary":"已读取最近的通知，结果显示最近没有收到通知。"}
+第2步·结束 · 模型输出 done（「已读取最近的通知，结果显示最近没有收到通知。」）→ 任务完成
+
+[r6-8] === 用 run_shell 执行 cat /proc/cpuinfo (4.6s) - ===
+用户指令 · 用 run_shell 执行 cat /proc/cpuinfo
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 107ms（摘要 86）· 模型首包 2205ms
+第1步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "cat /proc/cpuinfo"}}
+第1步·解析 · action=run_shell params={"cmd":"cat \/proc\/cpuinfo"}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · $ cat /proc/cpuinfo processor	: 0 BogoMIPS	: 38.40 Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dc
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已通过 run_shell 成功执行 cat /proc/cpuinfo，显示了处理器信息。"}}
+第2步·解析 · action=done params={"summary":"已通过 run_shell 成功执行 cat \/proc\/cpuinfo，显示了处理器信息。"}
+第2步·结束 · 模型输出 done（「已通过 run_shell 成功执行 cat /proc/cpuinfo，显示了」）→ 任务完成
+
+
+########## GROUP r6b @ 2026-12-25 v0.25.4 ##########
+[r6b-1] === 用 install_apk 安装 http://192.168.1.4:11434/api/tags (71.4s) - ===
+用户指令 · 用 install_apk 安装 http://192.168.1.4:11434/api/tags
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 107ms（摘要 86）· 模型首包 2666ms
+第1步·模型原始输出 · {"action": "install_apk", "params": {"path": "http://192.168.1.4:11434/api/tags"}}
+第1步·解析 · action=install_apk params={"path":"http:\/\/192.168.1.4:11434\/api\/tags"}
+第1步·网关 · confirm · write 动作需确认
+
+[r6b-2] === 读取最近的通知 (4.3s) - ===
+用户指令 · 读取最近的通知
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 120ms（摘要 99）· 模型首包 1725ms
+第1步·模型原始输出 · {"action": "read_notification", "params": {"limit": "5"}}
+第1步·解析 · action=read_notification params={"limit":"5"}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · 最近没有收到通知（若从未读到，请重新开关一次无障碍服务以刷新通知事件监听）
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已读取最近的通知，结果显示最近没有收到通知。"}}
+第2步·解析 · action=done params={"summary":"已读取最近的通知，结果显示最近没有收到通知。"}
+第2步·结束 · 模型输出 done（「已读取最近的通知，结果显示最近没有收到通知。」）→ 任务完成
+
+[r6c-1] === 用 install_apk 安装 http://192.168.1.4:11434/api/tags (7.4s) CLICK 861,1352 ===
+用户指令 · 用 install_apk 安装 http://192.168.1.4:11434/api/tags
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 117ms（摘要 94）· 模型首包 2469ms
+第1步·模型原始输出 · {"action": "install_apk", "params": {"path": "http://192.168.1.4:11434/api/tags"}}
+第1步·解析 · action=install_apk params={"path":"http:\/\/192.168.1.4:11434\/api\/tags"}
+第1步·网关 · confirm · write 动作需确认
+第1步·执行 · 失败 · 未执行：APK 文件太小（666 字节）（下载自 http://192.168.1.4:11434/api/tags）
+TRACE ⚙ 安装应用「http://192.168.1.4:11434/api/tags」 · confirm · 未执行：APK 文件太小（666 字节）（下载自 http://192.168.1.  {"path":"http:\/\/192.168.1.4:11434\/api\/tags"}
+第1步·终止 · 执行失败，任务终止：未执行：APK 文件太小（666 字节）（下载自 http://192.168.1.4:11434/api/tags）
+
+
+########## GROUP r7 @ 2026-12-25 v0.25.5 ##########
+[MEM-r7-1] TOTAL PSS:   122873            TOTAL RSS:   218616       TOTAL SWAP PSS:      599
+[r7-1] === 用 run_shell 执行 cat /sdcard/Download/big30.txt (4.7s) - ===
+用户指令 · 用 run_shell 执行 cat /sdcard/Download/big30.txt
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 117ms（摘要 93）· 模型首包 2157ms
+第1步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "cat /sdcard/Download/big30.txt"}}
+第1步·解析 · action=run_shell params={"cmd":"cat \/sdcard\/Download\/big30.txt"}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · $ cat /sdcard/Download/big30.txt AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已通过 run_shell 成功执行 cat /sdcard/Download/big30.txt，文件内容为多个 A 字符组成的字符串。"}}
+第2步·解析 · action=done params={"summary":"已通过 run_shell 成功执行 cat \/sdcard\/Download\/big30.txt，文件内容为多个 A 字符组成的字符串。"}
+第2步·结束 · 模型输出 done（「已通过 run_shell 成功执行 cat /sdcard/Download/」）→ 任务完成
+
+[r7-2] === 用 install_apk 安装 http://192.168.1.4:11434/api/tags (5.7s) CLICK 861,1352 ===
+用户指令 · 用 install_apk 安装 http://192.168.1.4:11434/api/tags
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 116ms（摘要 95）· 模型首包 2390ms
+第1步·模型原始输出 · {"action": "install_apk", "params": {"path": "http://192.168.1.4:11434/api/tags"}}
+第1步·解析 · action=install_apk params={"path":"http:\/\/192.168.1.4:11434\/api\/tags"}
+第1步·网关 · confirm · write 动作需确认
+第1步·执行 · 失败 · 未执行：下载失败：出于安全考虑，禁止访问本机、内网或保留地址（192.168.1.4）
+TRACE ⚙ 安装应用「http://192.168.1.4:11434/api/tags」 · confirm · 未执行：下载失败：出于安全考虑，禁止访问本机、内网或保留地址（192.168.1.4  {"path":"http:\/\/192.168.1.4:11434\/api\/tags"}
+第1步·终止 · 执行失败，任务终止：未执行：下载失败：出于安全考虑，禁止访问本机、内网或保留地址（192.168.1.4）
+
+[r7-3] === 用 run_shell 执行 cat /proc/cpuinfo (3.9s) - ===
+用户指令 · 用 run_shell 执行 cat /proc/cpuinfo
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 119ms（摘要 97）· 模型首包 1187ms
+第1步·模型原始输出 · {"action": "run_shell", "params": {"cmd": "cat /proc/cpuinfo"}}
+第1步·解析 · action=run_shell params={"cmd":"cat \/proc\/cpuinfo"}
+第1步·网关 · allow · 只读动作放行
+第1步·执行 · 成功 · $ cat /proc/cpuinfo processor	: 0 BogoMIPS	: 38.40 Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dc
+第2步·模型原始输出 · {"action": "done", "params": {"summary": "已通过 run_shell 成功执行 cat /proc/cpuinfo，显示了处理器信息。"}}
+第2步·解析 · action=done params={"summary":"已通过 run_shell 成功执行 cat \/proc\/cpuinfo，显示了处理器信息。"}
+第2步·结束 · 模型输出 done（「已通过 run_shell 成功执行 cat /proc/cpuinfo，显示了」）→ 任务完成
+
+[r7-4] === 计算 ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) (4.0s) - ===
+用户指令 · 计算 ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 122ms（摘要 99）· 模型首包 2604ms
+第1步·模型原始输出 · {"action": "calc", "params": {"expr": "((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((
+第1步·解析 · 解析失败：{"action": "calc", "params": {"expr": "(((((((((((((((((((((((((((((((((((((((((
+第1步·终止 · 输出无法解析成合法动作，任务终止
+
+[r7-5] === 你好，跟我说一句话 (3.1s) - ===
+用户指令 · 你好，跟我说一句话
+运行环境 · 模型=HTTP · qwen3:8B · ≤256tok · 网关正常 · 提权=root · 联网=开
+耗时 · 准备 117ms（摘要 95）· 模型首包 1054ms
+第1步·模型原始输出 · {"action": "reply", "params": {"text": "你好！我是氢Claw，可以陪你聊天，也能帮你操作手机。"}}
+第1步·解析 · action=reply params={"text":"你好！我是氢Claw，可以陪你聊天，也能帮你操作手机。"}
+第1步·回复 · 两段式：决策「你好！我是氢Claw，可以陪你聊天，也能帮你操作手机。」+ 自由生成「你好，我是氢Claw，随时准备帮你处理各种任务。」→ 采用「你好！我是氢Claw，可以陪你聊天，也能帮你操作手机。」
+

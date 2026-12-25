@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">氢Claw</string>
+    <string name="a11y_desc">氢Claw 无障碍服务：用于读取屏幕控件、执行点击和输入。启用后氢Claw 才能代替你操作手机。</string>
+    <string name="a11y_label">氢Claw 操作服务</string>
+</resources>

@@ -1,0 +1,77 @@
+########## v0.25.10 第八轮：华为 TAS-AL00 实测 + 8 Gen 2 adb 回环审查 ##########
+
+设备：
+- JTK0219920006760 / HUAWEI TAS-AL00 / Kirin 990 / Android 12 (API 31) / 非 root / HarmonyOS 4.2.0.136
+- 192.168.1.9:5555 / samsung SM-F731N / 骁龙 8 Gen 2 / Android 16 / root(magisk) / 本地 Qwen3-1.7B-Q4_K_M
+
+========== 一、华为 TAS-AL00（Kirin 990 / Android 12）==========
+
+[安装路径排查]
+  adb devices 在线后，先用 `adb push 氢Claw-v0.25.9.apk /data/local/tmp/hclaw.apk` +
+  `pm install -r /data/local/tmp/hclaw.apk`（Git Bash 需 MSYS_NO_PATHCONV=1，否则 /data 被转成 Windows 路径）。
+  pm install -r 卡在 InstallStaging「氢Claw / 安装来源：PC 工具 / 正在准备安装应用…」180s 超时（exit=124），
+  但这次设备未掉线（已避开 streamed install 的 offline 触发点）。
+  取消 staging 后改 `pm install -r -d /data/local/tmp/hclaw.apk`：30s 返回 Success，安装成功。
+
+[首启与无障碍 · 通过]
+  versionName=0.25.9 / versionCode=53 / minSdk=24 / targetSdk=35，权限仅声明
+  BIND_ACCESSIBILITY_SERVICE、INTERNET、ACCESS_NETWORK_STATE 等最小集。
+  am start -n com.hydrogenclaw.app/.MainActivity 后首启教程「简易教程 · 3 步上手」正常显示，
+  Android 12 下排版无错位；`settings put secure enabled_accessibility_services` 成功，
+  dumpsys accessibility 显示 Bound services:{Service[label=氢Claw 操作服务, capabilities=129]}。
+
+[未完成项]
+  尝试将 1.0GB Qwen3-1.7B-Q4_K_M.gguf push 到 /sdcard/Download/ 以通过「导入 GGUF 文件」跑端侧推理，
+  push 到 271MB 时 adb 报 Broken pipe，设备立刻转 offline，reconnect offline / kill-server 均无法恢复。
+  因此 Android 12 上的模型加载、对话主链路与场景用例未能完成。
+  结论：华为机 USB 链路在大流量传输下不稳定，与 App 无关；需用户重新插拔 USB 或开启无线调试后补测。
+
+========== 二、8 Gen 2 adb 回环审查 ==========
+
+[未复现 9500s 的回环自检漏报]
+  v0.25.9 通道中心如实显示「proot 嵌入式 Linux：就绪 ✓（apk-lib · 无 adb）」与
+  「回环：proot 就绪，但 rootfs 缺 adb 客户端」，端口行「端口：127.0.0.1:5555　配对：未配对」。
+  9500s 的「已连通但不认账」问题在 8 Gen 2 上不存在（此时尚未建立回环）。
+
+[BUG-13 rootfs 内 adb 客户端安装失败：默认源卡死（真机复现并修复）]
+  复现：点「安装 / 修复 rootfs 内 adb 客户端」→ 卡满 300s 返回「执行超时（300s）」。
+  排查：宿主 curl 访问 https://cdn.alpinelinux.org/v3.25/main/aarch64/APKINDEX.tar.gz 200 OK；
+        proot 内 busybox wget 直连该域同样卡死（IPv6 dualstack / Fastly），
+        而 USTC 镜像 https://mirrors.ustc.edu.cn/alpine/v3.25/main 2 秒 OK，
+        `apk update` 与 `apk add --no-cache android-tools-adb`（75 包 / 68.8MiB）27s 完成。
+  修复（ProotSandbox.installAdbClient）：安装前备份 /etc/apk/repositories，从原源提取版本号，
+        临时切到 USTC 镜像，安装完恢复原源；apk update 的错误输出不再被 >/dev/null 吞掉。
+
+[BUG-14 超时后 apk 子进程残留持锁（真机复现并修复）]
+  复现：v0.25.9 超时后 ps -A 仍见 libproot.so(23340) 与孤儿 apk(27757) 在 do_sys_poll，
+        且 /lib/apk/db/lock 被持有，后续安装报
+        "ERROR: Unable to lock database: Resource temporarily unavailable"。
+  修复（ProotSandbox.run）：超时时先递归扫描 /proc 建立父子关系并 kill -9 整个进程树
+        （javaPid + killProcessTree），再 destroyForcibly() 父进程。
+
+[干净 rootfs 端到端回归 · 通过]
+  App 自己点「重装 Alpine rootfs」→「rootfs 安装完成（arm64-v8a）· 文件 83 · 目录 97 · 软链 340 · 解出 8 MB」，
+  「随后自检通过：rootfs 可启动（arch=aarch64 · uid=0）· adb 客户端：未安装」。
+  再点「安装 / 修复 rootfs 内 adb 客户端」→ 成功：
+    /data/user/0/com.hydrogenclaw.app/files/proot/rootfs/usr/bin/adb 存在，归属 u0_a349:u0_a349，
+    约 3.09MB，依赖库完整（无 Permission denied）；
+    /etc/apk/repositories 已自动恢复为官方源 cdn.alpinelinux.org。
+  说明临时切镜像、恢复原源、权限归属与超时清理整条链路在干净环境下走通。
+
+[回环连接 127.0.0.1:5555 的授权边界]
+  8 Gen 2 上 adbd 监听 5555（PC 通过 192.168.1.9:5555 连接），proot 内新装的 adb 客户端
+  使用独立密钥，首次连接需要手机端「允许 USB 调试」授权（与 9500s 无线调试先配对不同）。
+  AdbLoopback.connect 已有对应分支提示「已连上但未授权：在手机弹出的允许 USB 调试点允许」。
+  三星 One UI 上 uiautomator 滚动易触发应用抽屉/桌面手势，本次未完成按钮级回环终态截图，
+  如实记录为未闭环项（非 App bug，属测试驱动环境干扰）。
+
+[测试污染与工具坑（非 App bug）]
+  用 su(root) 手动 apk add / apk del 会使 rootfs 内新建 .so 与 /etc/apk/repositories、
+  /lib/apk/db/* 归属 root:root 且缺失 SELinux category，App 进程报 Permission denied；
+  已通过 App 自己「重装 Alpine rootfs」彻底清除，回归恢复正常。
+  Git Bash 下 adb 的 /data/... 参数会被 MSYS 路径转换成 Windows 路径，需 MSYS_NO_PATHCONV=1。
+  每次重装 APK 后 nativeLibraryDir 的 ~~hash~~ 会变化，手工 proot 诊断需重新 pm path 定位 libproot.so。
+
+[构建与回归]
+  氢Claw-v0.25.10.apk，versionCode 54，签名指纹 aa9de255…CFBE 不变；四处版本号对齐；
+  python -m pytest -q：265 passed。
