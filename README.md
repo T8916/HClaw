@@ -216,6 +216,7 @@ python -m hclaw.cli version && python -m hclaw.cli probe && python -m hclaw.cli 
 | 文件 | 职责 |
 |---|---|
 | `README.md` / `README.en.md` / `README.de.md` | 中文 / 英文 / 德文：当前能力、不同模型实现的通道能力实测矩阵、权限清单、踩坑浓缩、快速开始、构建 |
+| `LICENSE` | Apache-2.0 开源许可证（含明确专利授权） |
 | `DISCLAIMER.md` | 中 / 英 / 德三语免责声明：使用风险、合法使用边界、无担保与责任限制 |
 | `SECURITY.md` | 中 / 英 / 德三语安全策略：支持版本、安全模型、已知边界、漏洞报告方式 |
 | `docs/CHANGELOG.md` | v0.0.1 → v0.25.10 全量版本历史 |

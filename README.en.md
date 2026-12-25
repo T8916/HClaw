@@ -216,6 +216,7 @@ python -m hclaw.cli version && python -m hclaw.cli probe && python -m hclaw.cli 
 | File | Purpose |
 |---|---|
 | `README.md` / `README.en.md` / `README.de.md` | Chinese / English / German: current capabilities, measured channel matrix by implementation, permission list, condensed pitfalls, quick start, build |
+| `LICENSE` | Apache-2.0 open-source license (includes an explicit patent grant) |
 | `DISCLAIMER.md` | Chinese / English / German disclaimer: usage risks, lawful use boundary, no warranty and limitation of liability |
 | `SECURITY.md` | Chinese / English / German security policy: supported versions, security model, known boundaries, vulnerability reporting |
 | `docs/CHANGELOG.md` | Full version history v0.0.1 → v0.25.10 |
