@@ -2,6 +2,8 @@
 
 [中文](README.md) · [English](README.en.md) · **Deutsch**
 
+> **Hinweis zu Verantwortung und Sicherheit**: Dieses Projekt nutzt hohe Berechtigungen (Barrierefreiheit, Root / Shizuku / ADB). Lies vor der Nutzung den [Haftungsausschluss](DISCLAIMER.md) und die [Sicherheitsrichtlinie](SECURITY.md).
+
 Ein Android-Ausführungs-Agent, der ein lokales / externes echtes Sprachmodell mit einem Gateway für eingeschränkte Fähigkeiten verbindet. **Keine vorgefertigten Antworten, keine integrierten Schlüsselwortregeln, die Verstehen vortäuschen, keine falschen Angaben zu NPU/GPU oder Fähigkeitsgrenzen**: Unter den Vorgaben des Sicherheits-Gateways nutzt das Modell tatsächlich die Berechtigungskanäle des Geräts und erledigt, was ihm real möglich ist.
 
 > **Artefakt**: `氢Claw-v0.25.10.apk` im Projektstamm (= `android/app/build/outputs/apk/release/app-release.apk`, selbstsigniertes Release, arm64-v8a / x86_64; Signatur-Fingerabdruck am Ende dieses Dokuments).
@@ -214,6 +216,8 @@ python -m hclaw.cli version && python -m hclaw.cli probe && python -m hclaw.cli 
 | Datei | Zweck |
 |---|---|
 | `README.md` / `README.en.md` / `README.de.md` | Chinesisch / Englisch / Deutsch: aktuelle Fähigkeiten, gemessene Kanalmatrix je Implementierung, Berechtigungsliste, kompakte Fallstricke, Schnellstart, Build |
+| `DISCLAIMER.md` | Chinesisch / Englisch / Deutsch: Haftungsausschluss, Nutzungsrisiken, rechtmäßiger Rahmen, keine Gewährleistung |
+| `SECURITY.md` | Chinesisch / Englisch / Deutsch: Sicherheitsrichtlinie, unterstützte Versionen, Sicherheitsmodell, bekannte Grenzen, Meldung von Schwachstellen |
 | `docs/CHANGELOG.md` | Vollständige Versionshistorie v0.0.1 → v0.25.10 |
 | `docs/evidence/*.log`, `docs/img-*.png` | Rohe Protokolle von physischen Geräten und UI-Screenshots (keine parallelen Prosa-Dokumente) |
 | „Häufige Fragen" unten in den App-Einstellungen | Q1–Q25 für Gerätenutzer, identische Quelle wie `Guide.kt` |

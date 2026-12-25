@@ -2,6 +2,8 @@
 
 [中文](README.md) · **English** · [Deutsch](README.de.md)
 
+> **Responsible use and security notice**: this project uses high-privilege capabilities (Accessibility, root / Shizuku / ADB). Read the [Disclaimer](DISCLAIMER.md) and [Security Policy](SECURITY.md) before use.
+
 An Android execution agent pairing an on-device / external real LLM with a constrained-capability gateway. **No canned answers, no built-in keyword rules pretending to understand, no false claims about NPU/GPU or capability boundaries**: under the constraints of the security gateway, the model genuinely uses the phone's permission channels to accomplish what it actually can.
 
 > **Deliverable**: `氢Claw-v0.25.10.apk` in the repository root (= `android/app/build/outputs/apk/release/app-release.apk`, self-signed release, arm64-v8a / x86_64; signing fingerprint at the end of this document).
@@ -214,6 +216,8 @@ python -m hclaw.cli version && python -m hclaw.cli probe && python -m hclaw.cli 
 | File | Purpose |
 |---|---|
 | `README.md` / `README.en.md` / `README.de.md` | Chinese / English / German: current capabilities, measured channel matrix by implementation, permission list, condensed pitfalls, quick start, build |
+| `DISCLAIMER.md` | Chinese / English / German disclaimer: usage risks, lawful use boundary, no warranty and limitation of liability |
+| `SECURITY.md` | Chinese / English / German security policy: supported versions, security model, known boundaries, vulnerability reporting |
 | `docs/CHANGELOG.md` | Full version history v0.0.1 → v0.25.10 |
 | `docs/evidence/*.log`, `docs/img-*.png` | Raw physical-device logs and UI screenshots (not parallel prose docs) |
 | "FAQ" at the bottom of in-app Settings | Q1–Q25 for phone users, same source as `Guide.kt` |

@@ -2,6 +2,8 @@
 
 [中文](README.md) · [English](README.en.md) · [Deutsch](README.de.md)
 
+> **使用责任与安全声明**：本项目涉及无障碍、root / Shizuku / ADB 等高权限能力，使用前请阅读 [免责声明](DISCLAIMER.md) 与 [安全策略](SECURITY.md)。
+
 端侧 / 外部真实模型 + 受限能力网关的 Android 手机执行 Agent。**不喂答案、不用内置关键词规则假装理解、不谎报 NPU/GPU/能力边界**：模型在安全网关约束下真实利用手机权限通道，完成力所能及的任务。
 
 > **交付物**：根目录 `氢Claw-v0.25.10.apk`（= `android/app/build/outputs/apk/release/app-release.apk`，自签名 release，arm64-v8a / x86_64，签名指纹见文末）。
@@ -214,6 +216,8 @@ python -m hclaw.cli version && python -m hclaw.cli probe && python -m hclaw.cli 
 | 文件 | 职责 |
 |---|---|
 | `README.md` / `README.en.md` / `README.de.md` | 中文 / 英文 / 德文：当前能力、不同模型实现的通道能力实测矩阵、权限清单、踩坑浓缩、快速开始、构建 |
+| `DISCLAIMER.md` | 中 / 英 / 德三语免责声明：使用风险、合法使用边界、无担保与责任限制 |
+| `SECURITY.md` | 中 / 英 / 德三语安全策略：支持版本、安全模型、已知边界、漏洞报告方式 |
 | `docs/CHANGELOG.md` | v0.0.1 → v0.25.10 全量版本历史 |
 | `docs/evidence/*.log`、`docs/img-*.png` | 原始真机日志与界面截图（非平行说明文档） |
 | App 设置页最下方「常见问题」 | 面向手机用户的 Q1~Q25，与 `Guide.kt` 同源 |
